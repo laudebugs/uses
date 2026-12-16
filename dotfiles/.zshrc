@@ -193,3 +193,6 @@ alias ytdl='youtube-dl -f bestvideo+bestaudio --merge-output-format mp4'
 # Tauri development team id
 export TAURI_APPLE_DEVELOPMENT_TEAM=35KBR7UHPZ
 export EDITOR="code"
+
+# withkey: API keys from the keychain, one command at a time (dotfiles/zsh/withkey.zsh)
+[[ -r ~/.config/zsh/withkey.zsh ]] && source ~/.config/zsh/withkey.zsh
