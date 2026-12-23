@@ -130,7 +130,7 @@ withkey() {
   for name in "${names[@]}"; do
     # macOS asks for your login password here when the item's access list
     # trusts no app (see withkey-add). Deny, and that key is not used.
-    secret=$(security find-generic-password -a "$USER" -s "$name" -w) || {
+    secret=$(/usr/bin/security find-generic-password -a "$USER" -s "$name" -w) || {
       print -u2 "withkey: could not read $name"
       return 1
     }
