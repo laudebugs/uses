@@ -41,7 +41,7 @@ _withkey_pick() {
   # gum (charm.sh) draws a proper menu when it is installed: brew install gum
   if (( $+commands[gum] )) && [[ -z $WITHKEY_TTY ]]; then
     reply=("${(@f)$(gum choose --no-limit --header 'Keys for this command (space ticks, enter uses)' \
-      --cursor-prefix '[ ] ' --selected-prefix '[x] ' --unselected-prefix '[ ] ' "${names[@]}")}")
+      --cursor-prefix '[ ] ' --selected-prefix '[x] ' --unselected-prefix '[ ] ' "${names[@]}" </dev/tty)}")
     reply=(${reply:#})
     if (( ${#reply} == 0 )); then
       print -u2 "withkey: no key ticked."
