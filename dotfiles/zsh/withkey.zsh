@@ -10,7 +10,8 @@
 # Lists the service names of $USER's generic passwords that look like variable
 # names (CAPITALS, digits, underscores). Reads names only, never a secret.
 _withkey_names() {
-  security dump-keychain 2>/dev/null | awk -v user="$USER" '
+  setopt localoptions pipefail
+  /usr/bin/security dump-keychain | awk -v user="$USER" '
     /^keychain: / { if (account == user && service ~ /^[A-Z][A-Z0-9_]*$/) print service
                     account = ""; service = "" }
     /"acct"<blob>=/ { split($0, part, "<blob>="); account = part[2]; gsub(/"/, "", account) }
@@ -27,7 +28,10 @@ _withkey_pick() {
   local -a names ticked
   local key rest i row=1 in out
   local -a from
-  names=("${(@f)$(_withkey_names)}")
+  names=("${(@f)$(_withkey_names)}") || {
+    print -u2 "withkey: could not list keychain items."
+    return 1
+  }
   names=(${names:#})
   if (( ${#names} == 0 )); then
     print -u2 "withkey: no keys in the keychain. Add one with: withkey-add NAME"
