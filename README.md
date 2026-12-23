@@ -49,7 +49,7 @@ Each key is a generic password in the login keychain, with your user name as the
 withkey-add RESEND_API_KEY
 ```
 
-It asks for the value without showing it. The key is stored with no trusted apps, so each time `withkey` reads it, macOS asks for your login password. Click **Allow**, not **Always Allow**, or macOS stops asking.
+It asks for the value and a confirmation without showing either, and only replaces an existing key once confirmed. The key is stored in the login keychain with no trusted apps, so each time `withkey` reads it, macOS asks for your login password. Click **Allow**, not **Always Allow**, or macOS stops asking.
 
 ### Lock it down
 
